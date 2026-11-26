@@ -26,6 +26,17 @@ from X at the deadline. The top 50 posts share the $250 prize pool.
 `POST.json` — the file naming the post's address — from the bot directory
 into the output directory, unchanged.
 
+## What the program does
+
+Before handing anything in, `main.ts` validates `POST.json`: the file must
+parse as JSON, and its `url` field must be a string giving the address of a
+post on X — host `x.com` or `twitter.com`, path `/<handle>/status/<digits>`.
+If the file is missing, unparsable, or the address is malformed, the
+program prints the problem to stderr and exits 1 without copying anything,
+so a mistyped address fails loudly at run time instead of being refused by
+the gate. Only a valid file is copied, and the copy is the raw file, byte
+for byte — the parsed value is used for the check, never re-serialized.
+
 ## How to run
 
 ```sh
